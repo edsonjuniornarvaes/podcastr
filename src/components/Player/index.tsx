@@ -50,7 +50,11 @@ export function Player() {
     });
   }
 
-  function handleSeek(amount: number) {
+  function handleSeek(amount: number | number[]) {
+    if (typeof amount !== "number") {
+      return;
+    }
+
     audioRef.current.currentTime = amount;
     setProgress(amount);
   }
@@ -78,7 +82,8 @@ export function Player() {
             width={592}
             height={592}
             src={episode.thumbnail}
-            objectFit="cover"
+            alt={episode.title}
+            style={{ objectFit: "cover" }}
           />
           <strong>{episode.title}</strong>
           <span>{episode.members}</span>
@@ -98,9 +103,11 @@ export function Player() {
                 max={episode.duration}
                 value={progress}
                 onChange={handleSeek}
-                trackStyle={{ backgroundColor: "#04d361" }}
-                railStyle={{ backgroundColor: "#9f75ff" }}
-                handleStyle={{ borderColor: "#04d361", borderWidth: 4 }}
+                styles={{
+                  track: { backgroundColor: "#04d361" },
+                  rail: { backgroundColor: "#9f75ff" },
+                  handle: { borderColor: "#04d361", borderWidth: 4 },
+                }}
               />
             ) : (
               <div className={styles.emptySlider} />
