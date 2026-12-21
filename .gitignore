@@ -35,3 +35,5 @@ yarn-error.log*
 
 # vs code
 .history/
+# typescript
+*.tsbuildinfo

@@ -2,25 +2,30 @@
   "name": "podcastr",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "server": "json-server db.json -w -d 750 -p 3333"
+    "typecheck": "tsc --noEmit",
+    "server": "json-server db.json -p 3333"
   },
   "dependencies": {
-    "axios": "^0.21.1",
-    "date-fns": "^2.21.1",
-    "next": "10.1.3",
-    "rc-slider": "^9.7.2",
-    "react": "17.0.2",
-    "react-dom": "17.0.2",
-    "sass": "^1.32.11"
+    "axios": "^1.22.0",
+    "date-fns": "^4.4.0",
+    "next": "^16.5.3",
+    "rc-slider": "^11.1.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.109.0"
   },
   "devDependencies": {
-    "@types/node": "^14.14.41",
-    "@types/react": "^17.0.3",
-    "json-server": "^0.16.3",
-    "typescript": "^4.2.4"
+    "@types/node": "^24",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19",
+    "json-server": "1.0.0-beta.15",
+    "typescript": "^7.1.2"
   }
 }

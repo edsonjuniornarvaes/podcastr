@@ -3,7 +3,7 @@ import Image from "next/image";
 import Head from "next/head";
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
-import ptBR from "date-fns/locale/pt-BR";
+import { ptBR } from "date-fns/locale";
 
 import { api } from "../services/api";
 import { convertDurationToTimeString } from "../utils/convertDurationToTimeString";
@@ -50,12 +50,12 @@ export default function Home({ latestEpisodes, allEpisodes }: HomeProps) {
                   height={192}
                   src={episode.thumbnail}
                   alt={episode.title}
-                  objectFit="cover"
+                  style={{ objectFit: "cover" }}
                 />
 
                 <div className={styles.episodeDetails}>
                   <Link href={`/episodes/${episode.id}`}>
-                    <a>{episode.title}</a>
+                    {episode.title}
                   </Link>
                   <p>{episode.members}</p>
                   <span>{episode.publishedAt}</span>
@@ -98,12 +98,12 @@ export default function Home({ latestEpisodes, allEpisodes }: HomeProps) {
                       height={120}
                       src={episode.thumbnail}
                       alt={episode.title}
-                      objectFit="cover"
+                      style={{ objectFit: "cover" }}
                     />
                   </td>
                   <td>
                     <Link href={`/episodes/${episode.id}`}>
-                      <a>{episode.title}</a>
+                      {episode.title}
                     </Link>
                   </td>
                   <td>{episode.members}</td>
@@ -132,13 +132,13 @@ export default function Home({ latestEpisodes, allEpisodes }: HomeProps) {
 export const getStaticProps: GetStaticProps = async () => {
   const { data } = await api.get("episodes", {
     params: {
-      _limit: 12,
-      _sort: "published_at",
-      _order: "desc",
+      _page: 1,
+      _per_page: 12,
+      _sort: "-published_at",
     },
   });
 
-  const episodes = data.map((episode) => {
+  const episodes = data.data.map((episode) => {
     return {
       id: episode.id,
       title: episode.title,
